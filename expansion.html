@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expansion Cards Hub | CS Hardware Museum</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap");
+    :root{--bg:#0a0a0f;--surface:#12121a;--border:#1e1e2e;--accent:#00e5ff;--secondary:#7c3aed;--text:#f4f6ff;--muted:#b6bdd6;--nav:76px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;opacity:0;animation:fade .4s ease forwards}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(10,10,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);height:var(--nav);display:flex;align-items:center;justify-content:center}
+    .site-nav{width:min(1120px,92vw);display:flex;align-items:center;justify-content:space-between}
+    .site-title,.nav-links a{font-family:"Space Mono",monospace}
+    .site-title{text-decoration:none;color:var(--text);text-transform:uppercase;letter-spacing:.08em}
+    .nav-links{list-style:none;display:flex;gap:.9rem}
+    .nav-links a{text-decoration:none;color:var(--muted);padding:.4rem .65rem;border:1px solid transparent;border-radius:999px;transition:.2s}
+    .nav-links a:hover,.nav-links a:focus-visible{color:var(--accent);border-color:var(--accent);box-shadow:0 0 14px rgba(0,229,255,.25);outline:none}
+    main{width:min(1120px,92vw);margin:0 auto;padding:1.3rem 0 3rem}
+    .back{display:inline-block;margin:.2rem 0 1.2rem;padding:.45rem .8rem;border:1px solid var(--border);border-radius:10px;color:var(--accent);text-decoration:none;background:var(--surface);font-family:"Space Mono",monospace}
+    h1{font-family:"Space Mono",monospace;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:.8rem}
+    .intro{color:var(--muted);max-width:85ch;margin-bottom:1.5rem}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem;text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+    .card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 20px rgba(0,229,255,.25);outline:none}
+    .card h2{font-family:"Space Mono",monospace;color:var(--text);font-size:1.05rem;margin-bottom:.35rem}
+    .card p{color:var(--muted);font-size:.95rem}
+    .site-footer{margin-top:2rem;border-top:1px solid var(--border);background:rgba(10,10,15,.88);text-align:center;padding:1rem;color:var(--muted);font-family:"Space Mono",monospace;font-size:.82rem;text-transform:uppercase}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:700px){.site-nav{flex-direction:column;gap:.4rem;padding:.7rem 0}.site-header{height:auto}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="site-title" href="index.html">CS Hardware Museum</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ram.html">RAM</a></li>
+        <li><a href="expansion.html">Expansion Cards</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <a class="back" href="index.html">&larr; Back</a>
+    <h1>Expansion &amp; External Cards</h1>
+    <p class="intro">Expansion cards are hardware modules that add specialized functions beyond a motherboard's built-in capabilities. By exposing additional interfaces such as graphics pipelines, storage buses, and high-speed networking, they let systems be tailored for distinct workloads. This modular design is central to workstation, server, and enthusiast platforms because it supports scalable upgrades without replacing the entire computer.</p>
+    <section class="grid" aria-label="Expansion card types">
+      <a class="card" href="expansion/gpu.html"><h2>GPU (Graphics Card)</h2><p>Parallel processor card for graphics, compute, and AI.</p></a>
+      <a class="card" href="expansion/sound.html"><h2>Sound Card</h2><p>Dedicated audio I/O and digital signal processing.</p></a>
+      <a class="card" href="expansion/nic.html"><h2>Network Interface Card (NIC)</h2><p>High-speed wired networking beyond onboard ports.</p></a>
+      <a class="card" href="expansion/wifi.html"><h2>Wi-Fi Card</h2><p>Wireless LAN and Bluetooth connectivity expansion.</p></a>
+      <a class="card" href="expansion/capture.html"><h2>Capture Card</h2><p>Ingests external video signals into a computer.</p></a>
+      <a class="card" href="expansion/tv-tuner.html"><h2>TV Tuner Card</h2><p>Receives broadcast TV for recording or viewing.</p></a>
+      <a class="card" href="expansion/raid.html"><h2>RAID Controller Card</h2><p>Hardware-managed disk arrays for speed or redundancy.</p></a>
+      <a class="card" href="expansion/usb.html"><h2>USB Expansion Card</h2><p>Adds extra USB ports and newer USB standards.</p></a>
+      <a class="card" href="expansion/thunderbolt.html"><h2>Thunderbolt Card</h2><p>Adds high-bandwidth external PCIe/display links.</p></a>
+      <a class="card" href="expansion/hba.html"><h2>Storage Controller (HBA)</h2><p>Direct host access to SAS/SATA storage devices.</p></a>
+      <a class="card" href="expansion/modem.html"><h2>Modem Card</h2><p>Converts digital data for analog telecom lines.</p></a>
+      <a class="card" href="expansion/riser.html"><h2>Riser Card</h2><p>Reorients or fans out slots in compact chassis.</p></a>
+    </section>
+  </main>
+  <footer class="site-footer">University CS Museum — <span id="year"></span></footer>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Hardware Museum</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap");
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --border: #1e1e2e;
+      --accent: #00e5ff;
+      --secondary: #7c3aed;
+      --text: #f4f6ff;
+      --muted: #b6bdd6;
+      --fade-duration: 0.4s;
+      --nav-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+      animation: pageFade var(--fade-duration) ease forwards;
+      opacity: 0;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -30vmax;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(124, 58, 237, 0.2), transparent 46%),
+        radial-gradient(circle at 76% 70%, rgba(0, 229, 255, 0.17), transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.1), transparent 52%);
+      animation: pulseGradient 16s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes pulseGradient {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+        filter: blur(0px);
+      }
+      50% {
+        transform: scale(1.06) translate3d(-2%, 1%, 0);
+        filter: blur(2px);
+      }
+      100% {
+        transform: scale(1.12) translate3d(2%, -1%, 0);
+        filter: blur(1px);
+      }
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(10, 10, 15, 0.9);
+      border-bottom: 1px solid var(--border);
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .site-nav {
+      width: min(1120px, 92vw);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-title {
+      font-family: "Space Mono", monospace;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      list-style: none;
+      font-family: "Space Mono", monospace;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.4rem 0.7rem;
+      transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+      outline: none;
+    }
+
+    .hero {
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.2rem 4rem;
+    }
+
+    .hero-content {
+      width: min(820px, 100%);
+    }
+
+    .hero h1 {
+      font-family: "Space Mono", monospace;
+      font-size: clamp(2rem, 6.4vw, 4.2rem);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 26px rgba(124, 58, 237, 0.35);
+    }
+
+    .hero-subtitle {
+      font-family: "Space Mono", monospace;
+      font-size: clamp(1rem, 2.2vw, 1.34rem);
+      color: var(--accent);
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-intro {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--muted);
+      max-width: 66ch;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 260px;
+      padding: 0.95rem 1.3rem;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: rgba(18, 18, 26, 0.85);
+      color: var(--accent);
+      text-decoration: none;
+      font-family: "Space Mono", monospace;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .cta-btn:hover,
+    .cta-btn:focus-visible {
+      background: var(--accent);
+      color: #041319;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.45), 0 0 44px rgba(0, 229, 255, 0.25);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(10, 10, 15, 0.88);
+      text-align: center;
+      padding: 1rem 1.2rem;
+      color: var(--muted);
+      font-family: "Space Mono", monospace;
+      font-size: 0.83rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 720px) {
+      .site-nav {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.7rem 0;
+      }
+
+      .site-header {
+        height: auto;
+        min-height: var(--nav-height);
+      }
+
+      .hero {
+        min-height: calc(100vh - 102px);
+        padding-top: 2.3rem;
+      }
+
+      .cta-group {
+        flex-direction: column;
+      }
+
+      .cta-btn {
+        width: min(100%, 350px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="site-title" href="index.html">CS Hardware Museum</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ram.html">RAM</a></li>
+        <li><a href="expansion.html">Expansion Cards</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <section class="hero-content" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Computer Hardware Museum</h1>
+      <p class="hero-subtitle">Explore the building blocks of modern computing</p>
+      <p class="hero-intro">
+        This university museum experience introduces the essential hardware that powers every modern computer system.
+        Begin your guided journey through memory architecture and expansion technologies to understand how machines evolved from simple circuits to flexible platforms.
+      </p>
+      <div class="cta-group">
+        <a class="cta-btn" href="ram.html">Explore RAM &rarr;</a>
+        <a class="cta-btn" href="expansion.html">Explore Expansion Cards &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">University CS Museum — <span id="year"></span></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
